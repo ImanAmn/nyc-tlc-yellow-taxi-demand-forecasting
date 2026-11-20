@@ -1,0 +1,199 @@
+{
+  "review_date": "2026-11-20",
+  "working_directories": "original = separate extraction of submitted ZIP; repo = reviewed extraction. ../raw.parquet was independently obtained from official source. Original with Git used GIT_DIR pointing at a fresh canonical clone.",
+  "commands": [
+    {
+      "check": "original_without_git",
+      "cwd": "original",
+      "command": [
+        "python",
+        "scripts/phase2_validate.py",
+        "--input",
+        "../raw.parquet",
+        "--report"
+      ],
+      "exit_code": 1,
+      "actual_output": [
+        "fatal: not a git repository (or any of the parent directories): .git",
+        "subprocess.CalledProcessError: Command '['git', 'ls-tree', '-r', '--name-only', 'phase-1']' returned non-zero exit status 128."
+      ]
+    },
+    {
+      "check": "original_with_git",
+      "cwd": "original",
+      "command": [
+        "python",
+        "scripts/phase2_validate.py",
+        "--input",
+        "../raw.parquet",
+        "--report"
+      ],
+      "exit_code": 0,
+      "actual_output": "VALIDATION PASS 77"
+    },
+    {
+      "check": "original_crosscheck",
+      "cwd": "original",
+      "command": [
+        "python",
+        "../repo/scripts/phase2_crosscheck.py",
+        "--input",
+        "../raw.parquet",
+        "--original"
+      ],
+      "exit_code": 0,
+      "result": {
+        "status": "PASS",
+        "checks": [
+          "raw_rows",
+          "january_rows",
+          "accepted_zone_rows",
+          "outside_january",
+          "january_outside_zones",
+          "every raw-to-panel count and exact zone/hour key",
+          "canonical Phase 1 date, weekday and weekday-hour margins",
+          "fit/comparison boundary",
+          "calendar including cyclic features",
+          "coverage flags and missing expanding flag",
+          "eligible zones, ordered keys and fit volumes",
+          "all 48 normalized profiles from raw day cubes",
+          "scaler fit mean and population SD",
+          "PCA eigenvalues and minimum dimension for 90 percent",
+          "fit assignments nearest saved center",
+          "selected silhouette from pairwise distances",
+          "comparison labels, population and ARI",
+          "all seed ARIs by contingency pair counts",
+          "group 0 size, peak, median, night and weekend shares",
+          "group 1 size, peak, median, night and weekend shares",
+          "group 2 size, peak, median, night and weekend shares",
+          "group 3 size, peak, median, night and weekend shares",
+          "group 4 size, peak, median, night and weekend shares",
+          "group 5 size, peak, median, night and weekend shares",
+          "top 20 demand scores and lag values, complete risk set",
+          "all five trip anomaly totals over raw population",
+          "original trip examples point to the reported raw values"
+        ],
+        "count": 27,
+        "demand_scored_cells": 107304,
+        "trip_rules": {
+          "pickup_outside_january": 18,
+          "nonpositive_duration": 870,
+          "speed_gt_80mph": 1107,
+          "negative_fare": 37448,
+          "fare_gt_200": 1070
+        }
+      }
+    },
+    {
+      "check": "reviewed_compile",
+      "cwd": "repo",
+      "command": [
+        "python",
+        "-m",
+        "compileall",
+        "-q",
+        "scripts"
+      ],
+      "exit_code": 0,
+      "actual_output": ""
+    },
+    {
+      "check": "reviewed_pipeline",
+      "cwd": "repo",
+      "command": [
+        "python",
+        "scripts/phase2_run.py",
+        "--input",
+        "../raw.parquet",
+        "--config",
+        "configs/phase2.json"
+      ],
+      "exit_code": 0,
+      "actual_output": "phase2_verify_data.py exit 0\nphase2_prepare.py exit 0\nphase2_validate.py exit 0\nphase2_patterns.py exit 0\nphase2_validate.py exit 0\nbuild_phase2_report.py exit 0\nphase2_validate.py exit 0\nAll Phase 2 gates executed successfully"
+    },
+    {
+      "check": "reviewed_crosscheck",
+      "cwd": "repo",
+      "command": [
+        "python",
+        "scripts/phase2_crosscheck.py",
+        "--input",
+        "../raw.parquet"
+      ],
+      "exit_code": 0,
+      "result": {
+        "status": "PASS",
+        "checks": [
+          "raw_rows",
+          "january_rows",
+          "accepted_zone_rows",
+          "outside_january",
+          "january_outside_zones",
+          "every raw-to-panel count and exact zone/hour key",
+          "canonical Phase 1 date, weekday and weekday-hour margins",
+          "fit/comparison boundary",
+          "calendar including cyclic features",
+          "coverage flags and missing expanding flag",
+          "eligible zones, ordered keys and fit volumes",
+          "all 48 normalized profiles from raw day cubes",
+          "scaler fit mean and population SD",
+          "PCA eigenvalues and minimum dimension for 90 percent",
+          "fit assignments nearest saved center",
+          "selected silhouette from pairwise distances",
+          "comparison labels, population and ARI",
+          "all seed ARIs by contingency pair counts",
+          "group 0 size, peak, median, night and weekend shares",
+          "group 1 size, peak, median, night and weekend shares",
+          "top 20 demand scores and lag values, complete risk set",
+          "all five trip anomaly totals over raw population",
+          "published grouped anomaly bands conserve each rule",
+          "inventory lists every panel and profile field individually",
+          "k_selection independent k=2 silhouette and group support",
+          "k_selection independent k=3 silhouette and group support",
+          "k_selection independent k=4 silhouette and group support",
+          "k_selection independent k=5 silhouette and group support",
+          "k_selection independent k=6 silhouette and group support",
+          "volume_sensitivity independent k=2 silhouette and group support",
+          "volume_sensitivity independent k=3 silhouette and group support",
+          "volume_sensitivity independent k=4 silhouette and group support",
+          "volume_sensitivity independent k=5 silhouette and group support",
+          "volume_sensitivity independent k=6 silhouette and group support"
+        ],
+        "count": 34,
+        "demand_scored_cells": 107304,
+        "trip_rules": {
+          "pickup_outside_january": 18,
+          "nonpositive_duration": 870,
+          "speed_gt_80mph": 1107,
+          "negative_fare": 37448,
+          "fare_gt_200": 1070
+        }
+      }
+    }
+  ],
+  "additional_acceptance": [
+    {
+      "command": [
+        "python",
+        "scripts/phase2_verify_data.py",
+        "--input",
+        "<one-byte modified January file>",
+        "--promote-to",
+        "<existing test destination>"
+      ],
+      "exit_code": 1,
+      "actual_output": "ValueError: SHA-256 does not match the reviewed January 2024 artifact",
+      "result": "Correctly rejected same-size tamper; destination unchanged"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/build_phase2_report.py"
+      ],
+      "exit_code": 0,
+      "actual_output": "reports/phase2.pdf",
+      "result": "Byte-identical second report build",
+      "sha256": "ebf63d78d51bab458ad5a8b1b340ad290ba830ae81b6089b1ce3c1633204fc25"
+    }
+  ]
+}

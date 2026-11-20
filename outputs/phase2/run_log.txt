@@ -1,0 +1,107 @@
+Executed Phase 2 gates; real subprocess output follows.
+
+UTC: 2026-11-20T19:33:45.770970+00:00
+COMMAND: ["C:\\Users\\yekvajabi\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "scripts/phase2_verify_data.py", "--input", "../raw.parquet"]
+{
+  "raw_rows": 2964624,
+  "january_rows": 2964606,
+  "accepted_zone_rows": 2952588,
+  "outside_january": 18,
+  "january_outside_zones": 12018,
+  "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+  "bytes": 49961641,
+  "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "parquet_markers": "PAR1/PAR1",
+  "metadata_rows": 2964624
+}
+
+EXIT: 0
+
+UTC: 2026-11-20T19:33:48.504999+00:00
+COMMAND: ["C:\\Users\\yekvajabi\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "scripts/phase2_prepare.py", "--input", "../raw.parquet", "--config", "configs/phase2.json"]
+{
+  "raw_rows": 2964624,
+  "january_rows": 2964606,
+  "accepted_zone_rows": 2952588,
+  "outside_january": 18,
+  "january_outside_zones": 12018,
+  "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+  "bytes": 49961641,
+  "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "parquet_markers": "PAR1/PAR1",
+  "metadata_rows": 2964624,
+  "panel_rows": 195672,
+  "unique_keys": 195672,
+  "panel_sum": 2952588,
+  "zero_recorded_cells": 119463,
+  "zones_without_records": 5,
+  "city_hours_without_records": 0,
+  "missing_policy": "No mean-imputation. Lags and rolling warm-up retained as NaN with flags.",
+  "time_interpretation": "Naive NYC local January timestamps; no January DST transition; vendor delay unavailable."
+}
+
+EXIT: 0
+
+UTC: 2026-11-20T19:33:53.853182+00:00
+COMMAND: ["C:\\Users\\yekvajabi\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "scripts/phase2_validate.py", "--input", "../raw.parquet", "--config", "configs/phase2.json", "--preparation-only"]
+PREPARATION PASS 22
+
+EXIT: 0
+
+UTC: 2026-11-20T19:34:02.253720+00:00
+COMMAND: ["C:\\Users\\yekvajabi\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "scripts/phase2_patterns.py", "--config", "configs/phase2.json"]
+{
+  "fit_window": "2024-01-01 <= pickup < 2024-01-22",
+  "comparison_window": "2024-01-22 <= pickup < 2024-02-01",
+  "eligible_zones": 256,
+  "zero_activity_fit_zones": 7,
+  "low_volume_fit_zones": 101,
+  "low_volume_threshold_pickups": 100,
+  "constant_profile_features": [],
+  "retained_components": 32,
+  "retained_variance": 0.9008829142705107,
+  "pc1_variance": 0.0909388666643183,
+  "pc2_variance": 0.06314729119369447,
+  "minimum_cluster_zones": 6,
+  "selected_k": 2,
+  "selected_silhouette": 0.1080918219382986,
+  "ari_seed_mean": 0.9567206392981795,
+  "ari_seed_min": 0.9080755121816169,
+  "ari_seed_max": 0.9843724652571243,
+  "ari_temporal_comparison": 0.49657066794550864,
+  "temporal_comparison_zones": 245,
+  "seed": 20261108,
+  "stability_seeds": [
+    11,
+    23,
+    37,
+    51,
+    79
+  ],
+  "n_init": 20,
+  "anomaly_count": 20,
+  "interpretation": "Exploratory, retrospective zone activity shapes, not deployable forecasting labels; later window not used for k/scaler/PCA fitting."
+}
+ cluster                    name  zones  peak_hour  night_share  weekend_shape_share  median_fit_pickups  low_volume_zones representative_zone_ids
+       0 Cluster 0: evening peak    111         18     0.152324             0.496819              2474.0                19      132, 161, 237, 236
+       1 Cluster 1: morning peak    145          7     0.168973             0.332363                97.0                75       42, 116, 193, 244
+
+EXIT: 0
+
+UTC: 2026-11-20T19:34:14.491182+00:00
+COMMAND: ["C:\\Users\\yekvajabi\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "scripts/phase2_validate.py", "--input", "../raw.parquet", "--config", "configs/phase2.json"]
+VALIDATION PASS 68
+
+EXIT: 0
+
+UTC: 2026-11-20T19:34:23.669962+00:00
+COMMAND: ["C:\\Users\\yekvajabi\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "scripts/build_phase2_report.py", "--config", "configs/phase2.json"]
+reports/phase2.pdf
+
+EXIT: 0
+
+UTC: 2026-11-20T19:34:27.374033+00:00
+COMMAND: ["C:\\Users\\yekvajabi\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe", "scripts/phase2_validate.py", "--input", "../raw.parquet", "--config", "configs/phase2.json", "--report"]
+VALIDATION PASS 76
+
+EXIT: 0

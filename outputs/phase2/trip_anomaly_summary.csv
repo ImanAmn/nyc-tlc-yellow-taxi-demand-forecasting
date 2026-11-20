@@ -1,0 +1,6 @@
+rule,count,population,interpretation
+pickup_outside_january,18,all raw source rows,candidate; not proof of error or actual event
+nonpositive_duration,870,all raw source rows,candidate; not proof of error or actual event
+speed_gt_80mph,1107,all raw source rows,candidate; not proof of error or actual event
+negative_fare,37448,all raw source rows,candidate; not proof of error or actual event
+fare_gt_200,1070,all raw source rows,candidate; not proof of error or actual event

@@ -1,0 +1,10 @@
+{
+  "original_state": "truncated local source file, quarantined outside repository",
+  "quarantined_bytes": 8186368,
+  "quarantined_sha256": "91ee1db4774d7b38aeca9b394dfb29830a4c29576c1f481413a7b8fb3002a221",
+  "download_command": "curl --fail --location --retry 2 --retry-delay 2 --connect-timeout 25 --max-time 240 --output downloads/yellow_tripdata_2024-01.parquet.part https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+  "download_exit_code": 0,
+  "download_scope": "only original January 2024 file; no additional months",
+  "promotion": "phase2_verify_data.py verified the .part artifact and promoted it with os.replace only after all Gate 0 assertions passed",
+  "validated_artifact": "see data_provenance.json for actual full-file checksum, source, size, metadata and population counts"
+}

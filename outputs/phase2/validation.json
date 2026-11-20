@@ -1,0 +1,316 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "raw provenance and five Phase 1 regression counts",
+      "status": "PASS"
+    },
+    {
+      "check": "263 zones x 744 hours, unique zone-hour keys",
+      "status": "PASS"
+    },
+    {
+      "check": "sum of all panel counts equals accepted population",
+      "status": "PASS"
+    },
+    {
+      "check": "hour/weekday/date/matrix totals equal Phase 1",
+      "status": "PASS"
+    },
+    {
+      "check": "all 24 hourly totals match Phase 1 individually",
+      "status": "PASS"
+    },
+    {
+      "check": "calendar rows all January; month constant",
+      "status": "PASS"
+    },
+    {
+      "check": "lag 1 equals past count and warmup is NaN",
+      "status": "PASS"
+    },
+    {
+      "check": "missing flag lag 1",
+      "status": "PASS"
+    },
+    {
+      "check": "lag 24 equals past count and warmup is NaN",
+      "status": "PASS"
+    },
+    {
+      "check": "missing flag lag 24",
+      "status": "PASS"
+    },
+    {
+      "check": "lag 168 equals past count and warmup is NaN",
+      "status": "PASS"
+    },
+    {
+      "check": "missing flag lag 168",
+      "status": "PASS"
+    },
+    {
+      "check": "past-only 24h rolling mean",
+      "status": "PASS"
+    },
+    {
+      "check": "past-only 24h rolling std",
+      "status": "PASS"
+    },
+    {
+      "check": "past-only 168h rolling mean",
+      "status": "PASS"
+    },
+    {
+      "check": "past-only 168h rolling std",
+      "status": "PASS"
+    },
+    {
+      "check": "future perturbation cannot change present/past engineered features",
+      "status": "PASS"
+    },
+    {
+      "check": "test actually changes later lag",
+      "status": "PASS"
+    },
+    {
+      "check": "coverage flags distinct from missing history",
+      "status": "PASS"
+    },
+    {
+      "check": "expanding zone mean excludes current hour",
+      "status": "PASS"
+    },
+    {
+      "check": "rolling 24h availability flag correct",
+      "status": "PASS"
+    },
+    {
+      "check": "rolling 168h availability flag correct",
+      "status": "PASS"
+    },
+    {
+      "check": "profiles constructed only from fit window",
+      "status": "PASS"
+    },
+    {
+      "check": "scaler mean is fit-only",
+      "status": "PASS"
+    },
+    {
+      "check": "PCA orthonormal components",
+      "status": "PASS"
+    },
+    {
+      "check": "PCA explained variance equals actual projected variance",
+      "status": "PASS"
+    },
+    {
+      "check": "PCA variance threshold actually reached",
+      "status": "PASS"
+    },
+    {
+      "check": "all 263 zones labeled or explicitly zero-activity",
+      "status": "PASS"
+    },
+    {
+      "check": "selected k maximizes fit silhouette subject to minimum group size",
+      "status": "PASS"
+    },
+    {
+      "check": "reported selected silhouette recomputes",
+      "status": "PASS"
+    },
+    {
+      "check": "five seeds evaluated, ten pairwise ARIs",
+      "status": "PASS"
+    },
+    {
+      "check": "all ten ARIs independently recompute from saved seed labels",
+      "status": "PASS"
+    },
+    {
+      "check": "stability summary matches table",
+      "status": "PASS"
+    },
+    {
+      "check": "plotted cluster curves match original profiles",
+      "status": "PASS"
+    },
+    {
+      "check": "PCA plotted coordinates match transform",
+      "status": "PASS"
+    },
+    {
+      "check": "figure exists: pca_zones.png",
+      "status": "PASS"
+    },
+    {
+      "check": "figure exists: k_selection.png",
+      "status": "PASS"
+    },
+    {
+      "check": "figure exists: cluster_profiles.png",
+      "status": "PASS"
+    },
+    {
+      "check": "figure exists: anomaly_candidates.png",
+      "status": "PASS"
+    },
+    {
+      "check": "every panel column inventoried",
+      "status": "PASS"
+    },
+    {
+      "check": "no future trip fields in panel",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: PHASE1_EXECUTION_CHECKLIST.md",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: PROJECT_CARD.md",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: data/README.md",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: figures/fare_distance.png",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: figures/pickup_date.png",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: figures/pickup_hour_comparison.png",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: figures/top_pickup_zones.png",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: figures/trip_distributions.png",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: figures/weekday_hour.png",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: outputs/audit_summary.json",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: outputs/numeric_summary.csv",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: outputs/package_versions.txt",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: outputs/pickup_date.csv",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: outputs/pickup_hour.csv",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: outputs/pickup_weekday.csv",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: outputs/quality_rules.csv",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: outputs/run_log.txt",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: outputs/schema_missing.csv",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: outputs/top_dropoff_zones.csv",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: outputs/top_pickup_zones.csv",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: outputs/trip_correlations_sample.csv",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: outputs/weekday_hour.csv",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: phase1.pdf",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: reports/phase1.pdf",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: scripts/acquire_data.py",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: scripts/build_phase1_report.py",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 1 scientific file matches baseline: scripts/phase1_eda.py",
+      "status": "PASS"
+    },
+    {
+      "check": "PDF section: Preprocessing",
+      "status": "PASS"
+    },
+    {
+      "check": "PDF section: Feature",
+      "status": "PASS"
+    },
+    {
+      "check": "PDF section: PCA",
+      "status": "PASS"
+    },
+    {
+      "check": "PDF section: Stability",
+      "status": "PASS"
+    },
+    {
+      "check": "PDF section: Anomal",
+      "status": "PASS"
+    },
+    {
+      "check": "PDF section: Limitations",
+      "status": "PASS"
+    },
+    {
+      "check": "PDF section: Reproducibility",
+      "status": "PASS"
+    },
+    {
+      "check": "PDF has all four figure captions",
+      "status": "PASS"
+    }
+  ],
+  "count": 76,
+  "limitations": [
+    "same-environment reproduction, not independent student execution",
+    "full vendor reporting completeness not verified",
+    "no predictive model trained",
+    "GitHub write access not tested"
+  ]
+}

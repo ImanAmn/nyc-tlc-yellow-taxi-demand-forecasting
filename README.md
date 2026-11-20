@@ -1,4 +1,4 @@
-# Data Analysis Project - Phase 1
+# NYC TLC Yellow Taxi | Phases 1 and 2
 
 This repository audits January 2024 NYC TLC Yellow Taxi trip records and defines an hour-ahead zone-demand forecasting project.
 
@@ -34,3 +34,36 @@ To rebuild only the PDF from the supplied validated outputs and figures, run `py
 ## Scope limitation
 
 This Phase 1 uses only January 2024. The proposed Jan-Oct/Nov/Dec temporal split cannot be run yet. No model was trained.
+
+## Phase 2: preparation and unsupervised patterns
+
+Phase 2 extends the same repository and preserves every Phase 1 scientific file, including both PDFs and the pinned `phase-1` tag. No predictive model is trained. The original Phase 1 instructions above still reproduce Phase 1 only; use the separate commands below for Phase 2.
+
+Use 64-bit CPython 3.12 from the repository root. Install dependencies and obtain **only** the original January file if you do not already have a verified copy:
+
+```bash
+python -m pip install -r requirements.txt
+curl --fail --location --retry 2 --connect-timeout 25 --max-time 240 --output data/yellow_tripdata_2024-01.parquet.part https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet
+python scripts/phase2_verify_data.py --input data/yellow_tripdata_2024-01.parquet.part --promote-to data/yellow_tripdata_2024-01.parquet
+python scripts/phase2_run.py --input data/yellow_tripdata_2024-01.parquet --config configs/phase2.json
+```
+
+Skip download/promotion when the existing file passes `python scripts/phase2_verify_data.py --input data/yellow_tripdata_2024-01.parquet`. A `.part` file is promoted only after the pinned SHA-256, size, markers, metadata and regression counts pass. Keep truncated originals outside the repository for diagnosis. Raw data is never packaged or tracked. Exact tested versions and commands are in `outputs/phase2/environment.txt` and `outputs/phase2/run_log.txt`. On Windows PowerShell, use curl.exe for the download command. Use a virtual environment outside the delivery tree, or the ignored .venv directory.
+
+New files are namespaced: `configs/phase2.json`, `scripts/phase2_*.py`, `scripts/build_phase2_report.py`, `outputs/phase2/`, `figures/phase2/`, `reports/phase2.pdf`, `PHASE2_EXECUTION_CHECKLIST.md`. The panel Parquet in outputs is a small **derived aggregate**, not the large raw trip file. `feature_inventory.csv` describes every column and its availability; warm-up lags/rolling features retain NaN and missing flags. Recorded zero demand is not verified true zero demand.
+
+The fit window is January 1-21; January 22-31 is only a later descriptive comparison, never used for parameter/scaler/PCA selection and never called the final forecasting test. Cluster labels are retrospective and cannot be used as earlier-hour forecast inputs. Month is constant. Reporting delays and completeness are unobserved. The reviewed selection rule requires group support of at least 2% of fit-active zones. The unrestricted fit and a separate high-volume refit are documented in the report and audit.
+
+`outputs/phase2/change_manifest.csv` distinguishes ADDED/MODIFIED/UNCHANGED; no tracked Phase 1 file is deleted. Shared changes are limited to this README, requirements and an appended Phase 2 AI disclosure. `PHASE2_PLAN.md` preserves the historical Step 1 plan, including the then-blocked data state; recovery is documented in `data_provenance.json` and `recovery_record.json`.
+
+## Reviewed release
+
+See PHASE2_INDEPENDENT_AUDIT.md for the original and reviewed scores and the official requirements matrix. PHASE2_FINAL_CHANGELOG.md describes changes relative to the candidate. The release manifest uses canonical Phase 1 Git blob hashes. A standalone ZIP uses configs/phase1_baseline.json to verify the preserved files without requiring Git history.
+
+After the pipeline, the independent raw-to-output checks can also be rerun:
+
+```bash
+python scripts/phase2_crosscheck.py --input data/yellow_tripdata_2024-01.parquet
+```
+
+Use phase2_reviewed_upload_changes.zip to update the existing Git checkout. See GITHUB_PHASE2_UPLOAD_GUIDE.md for the exact commands and tag checks. The full ZIP includes both phases, all reviewed deliverables and the audit.

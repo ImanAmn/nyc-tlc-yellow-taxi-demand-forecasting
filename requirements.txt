@@ -1,6 +1,11 @@
-pandas>=2.0
-pyarrow>=14
-numpy>=1.26
-matplotlib>=3.8
-seaborn>=0.13
-reportlab>=4.0
+# Reviewed together on CPython 3.12 (64 bit).
+pandas==2.2.3
+pyarrow==23.0.1
+numpy==2.3.5
+matplotlib==3.10.8
+seaborn==0.13.2
+reportlab==4.4.9
+scikit-learn==1.8.0
+scipy==1.17.0
+pypdf==6.21.4
+threadpoolctl==3.6.0

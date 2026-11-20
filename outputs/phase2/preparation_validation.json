@@ -1,0 +1,90 @@
+[
+  {
+    "check": "raw provenance and five Phase 1 regression counts",
+    "status": "PASS"
+  },
+  {
+    "check": "263 zones x 744 hours, unique zone-hour keys",
+    "status": "PASS"
+  },
+  {
+    "check": "sum of all panel counts equals accepted population",
+    "status": "PASS"
+  },
+  {
+    "check": "hour/weekday/date/matrix totals equal Phase 1",
+    "status": "PASS"
+  },
+  {
+    "check": "all 24 hourly totals match Phase 1 individually",
+    "status": "PASS"
+  },
+  {
+    "check": "calendar rows all January; month constant",
+    "status": "PASS"
+  },
+  {
+    "check": "lag 1 equals past count and warmup is NaN",
+    "status": "PASS"
+  },
+  {
+    "check": "missing flag lag 1",
+    "status": "PASS"
+  },
+  {
+    "check": "lag 24 equals past count and warmup is NaN",
+    "status": "PASS"
+  },
+  {
+    "check": "missing flag lag 24",
+    "status": "PASS"
+  },
+  {
+    "check": "lag 168 equals past count and warmup is NaN",
+    "status": "PASS"
+  },
+  {
+    "check": "missing flag lag 168",
+    "status": "PASS"
+  },
+  {
+    "check": "past-only 24h rolling mean",
+    "status": "PASS"
+  },
+  {
+    "check": "past-only 24h rolling std",
+    "status": "PASS"
+  },
+  {
+    "check": "past-only 168h rolling mean",
+    "status": "PASS"
+  },
+  {
+    "check": "past-only 168h rolling std",
+    "status": "PASS"
+  },
+  {
+    "check": "future perturbation cannot change present/past engineered features",
+    "status": "PASS"
+  },
+  {
+    "check": "test actually changes later lag",
+    "status": "PASS"
+  },
+  {
+    "check": "coverage flags distinct from missing history",
+    "status": "PASS"
+  },
+  {
+    "check": "expanding zone mean excludes current hour",
+    "status": "PASS"
+  },
+  {
+    "check": "rolling 24h availability flag correct",
+    "status": "PASS"
+  },
+  {
+    "check": "rolling 168h availability flag correct",
+    "status": "PASS"
+  }
+]

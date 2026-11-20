@@ -1,0 +1,18 @@
+{
+  "review_date": "2026-11-20",
+  "pipeline_gates": "run_log.txt",
+  "independent_check_results": "independent_checks.json",
+  "pdf": {
+    "renderer": "PDFium via pypdfium2",
+    "pages": 6,
+    "visual_review": "All six rendered pages inspected, including the four figures, legends, tabular headers, captions, body and footers. No observed clipping, overlap or missing figures.",
+    "regeneration_sha256": "ebf63d78d51bab458ad5a8b1b340ad290ba830ae81b6089b1ce3c1633204fc25"
+  },
+  "git": {
+    "source": "git ls-remote and git cat-file blob",
+    "phase_1": "90535cf2eb98a6b9a9ffd825948bc7471ede4ebe",
+    "phase_2_at_review": "absent",
+    "remote_write": "none"
+  },
+  "archive_evidence": "External release_verification.json provides final hashes and lengths outside the self-referential archives."
+}

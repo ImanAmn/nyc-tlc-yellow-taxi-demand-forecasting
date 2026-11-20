@@ -1,0 +1,29 @@
+{
+  "start": "2024-01-01",
+  "end_exclusive": "2024-02-01",
+  "fit_end_exclusive": "2024-01-22",
+  "zone_min": 1,
+  "zone_max": 263,
+  "profile_hours": 24,
+  "pca_variance": 0.9,
+  "k_values": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "seed": 20261108,
+  "stability_seeds": [
+    11,
+    23,
+    37,
+    51,
+    79
+  ],
+  "n_init": 20,
+  "low_volume_threshold": 100,
+  "output": "outputs/phase2",
+  "figures": "figures/phase2",
+  "minimum_cluster_fraction": 0.02
+}

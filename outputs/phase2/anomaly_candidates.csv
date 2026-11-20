@@ -1,0 +1,21 @@
+zone_id,hour,pickup_count,lag_168h,lag_336h,past_same_weekhour_mean,deviation_score,comparison_only,interpretation
+186,2024-01-23 00:00:00,249,47.0,24.0,35.5,35.33877144332111,True,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+186,2024-01-24 00:00:00,227,38.0,23.0,30.5,35.011222690527596,True,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+246,2024-01-15 13:00:00,252,38.0,59.0,48.5,28.92423051891115,False,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+164,2024-01-24 00:00:00,186,34.0,25.0,29.5,28.3376885113083,True,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+246,2024-01-15 15:00:00,326,66.0,94.0,80.0,27.333333333333332,False,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+246,2024-01-15 16:00:00,301,79.0,70.0,74.5,26.067220795474153,False,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+246,2024-01-15 12:00:00,211,51.0,40.0,45.5,24.27009753603397,False,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+246,2024-01-15 14:00:00,272,72.0,67.0,69.5,24.117399034104256,False,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+100,2024-01-23 00:00:00,89,10.0,12.0,11.0,22.516660498395407,True,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+246,2024-01-16 13:00:00,263,72.0,72.0,72.0,22.35485911446094,False,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+164,2024-01-23 00:00:00,134,25.0,23.0,24.0,22.0,True,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+246,2024-01-15 11:00:00,168,50.0,25.0,37.5,21.031979361062426,False,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+186,2024-01-25 00:00:00,142,36.0,21.0,28.5,20.89704382629194,True,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+138,2024-01-15 00:00:00,240,80.0,59.0,69.5,20.306254495381605,False,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+138,2024-01-17 00:00:00,266,29.0,136.0,82.5,20.081346544540185,False,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+138,2024-01-16 03:00:00,25,0.0,1.0,0.5,20.00416623272929,False,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+142,2024-01-23 23:00:00,328,183.0,51.0,117.0,19.424124437654623,True,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+142,2024-01-16 23:00:00,183,51.0,45.0,48.0,19.285714285714285,False,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+142,2024-01-24 22:00:00,419,158.0,183.0,170.5,18.97554817578213,True,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation
+132,2024-01-16 01:00:00,221,52.0,82.0,67.0,18.67524312779764,False,unusual reported demand; may reflect reporting artifacts or real activity; no external event confirmation

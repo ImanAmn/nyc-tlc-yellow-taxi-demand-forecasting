@@ -1,0 +1,20 @@
+{
+  "raw_rows": 2964624,
+  "january_rows": 2964606,
+  "accepted_zone_rows": 2952588,
+  "outside_january": 18,
+  "january_outside_zones": 12018,
+  "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+  "bytes": 49961641,
+  "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+  "parquet_markers": "PAR1/PAR1",
+  "metadata_rows": 2964624,
+  "panel_rows": 195672,
+  "unique_keys": 195672,
+  "panel_sum": 2952588,
+  "zero_recorded_cells": 119463,
+  "zones_without_records": 5,
+  "city_hours_without_records": 0,
+  "missing_policy": "No mean-imputation. Lags and rolling warm-up retained as NaN with flags.",
+  "time_interpretation": "Naive NYC local January timestamps; no January DST transition; vendor delay unavailable."
+}

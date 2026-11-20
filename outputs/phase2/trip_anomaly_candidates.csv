@@ -1,0 +1,16 @@
+rule,grouping,band,source_rows
+pickup_outside_january,pickup month,2023-12,10
+pickup_outside_january,pickup month,2009-01,3
+pickup_outside_january,pickup month,2024-02,3
+pickup_outside_january,pickup month,2002-12,2
+nonpositive_duration,duration range (minutes),"(-1.0, 0.0]",862
+nonpositive_duration,duration range (minutes),"(-inf, -1.0]",8
+speed_gt_80mph,duration range (minutes),"(0.0, 1.0]",979
+speed_gt_80mph,duration range (minutes),"(1.0, 5.0]",82
+speed_gt_80mph,duration range (minutes),"(5.0, 30.0]",37
+speed_gt_80mph,duration range (minutes),"(30.0, inf]",9
+negative_fare,fare range (USD),"(-100.0, -10.0]",19891
+negative_fare,fare range (USD),"(-10.0, 0.0]",17252
+negative_fare,fare range (USD),"(-inf, -100.0]",305
+fare_gt_200,fare range (USD),"(200.0, 500.0]",1024
+fare_gt_200,fare range (USD),"(500.0, inf]",46
