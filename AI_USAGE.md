@@ -21,3 +21,13 @@ The report text and code are AI-assisted; they are not claimed to be human-only 
 ## Independent package review | 20 November 2026
 
 Codex reviewed the submitted archive against Section 6 and the published Phase 1 Git objects. The user asked for a strict independent review, repair, second validation and two offline archives. The assistant examined the six-group solution, introduced an exploratory minimum-support rule using the fit window, tested sensitivity to sparse zones, reconstructed outputs from the official raw file and revised code, figures and report. The audit identifies executed checks, evidence and remaining limits. Review by a second computational workflow does not establish the student's personal authorship, independent execution or ability to defend the work.
+
+## Phase 3 | December 22, 2026
+
+**Tool and purpose.** ChatGPT Work (Codex) provided substantial assistance with the benchmark. It reviewed the course specification and the Phase 2 snapshot, proposed using the registered annual split, acquired the 2024 official files, authored and ran the new Python analyses, produced tables, plots and the report, and prepared reproducible delivery files. This is AI-assisted work.
+
+**Protocol.** The student asked for continuity with the two delivered phases, a defensible decision on the data window, a tested implementation and upload-ready files. The assistant used only the course materials, previous repository and the published Yellow Taxi data for model inputs. It used the original forecasting question and the January-October, November, December split. MAE was fixed for selection. The extra matched Ridge control was decided after seeing November validation results, before December acquisition. The test month was evaluated with the frozen rule. Later executions check reproducibility. No language model produces the numerical forecasts, labels or scores.
+
+**Checks.** Counts were compared with an independent grouping of the raw trips and every January Phase 2 cell. Perturbation checks, direct window calculations, independent metric functions, parameter reconstruction, a separate clean execution and PDF inspection were performed by the assistant. The configuration, environment, monthly digests and per-check results are stored with the submission.
+
+**Limits.** Same-environment reruns do not establish independent student reproduction. The assignment requires personal understanding and oral defense. Reporting latency is unknown and the holdout covers one month. The effect of dispatching vehicles was not tested. No external submission or student review is asserted here.

@@ -1,4 +1,59 @@
-# NYC TLC Yellow Taxi | Phases 1 and 2
+# NYC TLC Yellow Taxi | Next-hour pickup forecasts
+
+**Phase 3 · Predictive modeling and experimental design**
+
+[Benchmark report](reports/phase3.pdf) · [Test scores](outputs/phase3/benchmark.csv) · [November search](outputs/phase3/validation_grid.csv) · [Evaluation protocol](configs/phase3.json) · [Verification](outputs/phase3/verification.json)
+
+For each of 263 zones, how many submitted Yellow Taxi pickups will occur during the next hour? This repository follows the split proposed in the original [project card](PROJECT_CARD.md). Phases 1 and 2 use January 2024. Phase 3 extends the same counting rule to all twelve official monthly files.
+
+### Main result
+
+November selected Ridge with alpha 10. December MAE dropped from 5.572 for the expanding weekly average to 3.489 for Ridge, a 37.4% reduction. All 53 busy zones improved but only 11 of 158 quiet zones did. Full boosting scored 3.529 MAE and had a lower RMSLE. The paired interval for the Ridge versus boosting MAE difference included zero. See [subgroups](outputs/phase3/subgroups.csv) and [paired differences](outputs/phase3/paired_intervals.csv).
+
+![December daily mean absolute error](figures/phase3/daily_mae.png)
+
+### Run Phase 3 offline
+
+Use 64-bit Python 3.12 from the repository root. Once requirements are installed the benchmark needs no network. The repository includes twelve small count matrices. No raw trips or executable model files are required.
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python scripts/phase3_run.py --save-local
+python scripts/build_phase3_report.py
+python scripts/phase3_verify.py --predictions phase3-local/december.npz --pdf reports/phase3.pdf
+```
+
+The optional flag writes an ignored local prediction file for an independent metric check. Without it omit the predictions argument in the last command. For a quick audit of delivered results without fitting anything, run the following command after installing requirements.
+
+```bash
+python scripts/phase3_verify.py --pdf reports/phase3.pdf
+```
+
+### Recreate counts from official trip records
+
+The raw route uses approximately 693 MB of downloaded files. Put any existing original TLC files under `data/raw/`. Missing months are fetched from the URLs in [the source ledger](data/phase3/sources.json). SHA-256 and count checks stop a silent source substitution. To regenerate all published evidence use these commands.
+
+```bash
+python scripts/phase3_data.py --raw-dir data/raw
+python scripts/phase3_run.py --save-local
+python scripts/build_phase3_report.py
+python scripts/phase3_verify.py --raw-dir data/raw --predictions phase3-local/december.npz --pdf reports/phase3.pdf --save outputs/phase3/verification.json
+```
+
+Source [NYC TLC trip record data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page). Each matrix stores one row per nominal local clock hour and one column per pickup ID in ascending order 1 through 263. A zero is an absence of recorded pickups. Official files are retrospective. Operational availability of the prior hour is an explicit assumption. All raw files remain outside version control.
+
+### How to read the experiment
+
+- The first week supplies history. Training targets run from January 8 through October 31. November selects settings. December evaluates frozen candidates. We exclude two ambiguous or skipped local clock bins from fitting, scoring and history.
+- The weekly mean is the registered baseline. LastWeek and LastHour use individual prior counts. SlowTree and SlowRidge use a calendar and historical weekly mean. FullTree and Ridge add within-zone lags, shifted summaries and historical context. The matched Ridge control was added after the November comparison and before opening December.
+- Each forecast uses all available completed hours, including earlier observations in the same evaluation month. Training-only model parameters stay fixed. All test rows use the same seven methods. R-squared is blank for constant targets and percentage volume bias is blank for zero totals.
+- The [selection record](outputs/phase3/selection.json) identifies the candidate, training and validation sizes, features and hashes. [Ridge parameters](outputs/phase3/ridge.json) permit reconstruction from standardized inputs. [Environment](outputs/phase3/environment.json) records the release runtime. Report prose interprets this specific run. Revisit it if data or specifications change.
+- [By zone](outputs/phase3/by_zone.csv), [by hour](outputs/phase3/by_hour.csv) and [by day](outputs/phase3/by_day.csv) give local scores. [Large errors](outputs/phase3/largest_errors.csv) and [error taxonomy](outputs/phase3/error_types.csv) give failure examples and their contributions. See the [requirements map](PHASE3_CHECKLIST.md) and [AI disclosure](AI_USAGE.md).
+
+---
+
+## Earlier work | Phases 1 and 2
 
 This repository audits January 2024 NYC TLC Yellow Taxi trip records and defines an hour-ahead zone-demand forecasting project.
 

@@ -1,0 +1,49 @@
+{
+  "primary": "MAE",
+  "winner": "Ridge",
+  "candidates": {
+    "Seasonal": "Seasonal",
+    "LastWeek": "LastWeek",
+    "LastHour": "LastHour",
+    "Ridge": "Ridge-10",
+    "SlowTree": "SlowTree-31",
+    "FullTree": "FullTree-31"
+  },
+  "matched_control": "SlowTree-31",
+  "features": {
+    "slow": [
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "weekend",
+      "month",
+      "weekly_mean"
+    ],
+    "full": [
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "weekend",
+      "month",
+      "weekly_mean",
+      "lag_1h",
+      "lag_24h",
+      "lag_168h",
+      "mean_24h",
+      "std_24h",
+      "mean_168h",
+      "std_168h",
+      "zone_mean",
+      "previous_slot_mean"
+    ]
+  },
+  "train_rows": 1880713,
+  "validation_rows": 189097,
+  "history_sha256": "83b115e6de752ff8f5fef693c90ec933c562649beba7b8a842d0793f3591b8ef",
+  "config_sha256": "21c3c89d5bbefc27dae0267cc22bd6cfb364fe39591aae981c4bba2d5d8e63c8",
+  "validation_sha256": "6c1022a97a63a0987334c94033e2267e5afe459c683627bce1c3f7e52e55bf24",
+  "train_end": "2024-10-31 23:00:00",
+  "validation_end": "2024-11-30 23:00:00"
+}
